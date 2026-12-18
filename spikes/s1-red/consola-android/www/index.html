@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geoconquista · Consola</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f1c2e; color: #f5ead2; font-family: system-ui, sans-serif; }
+  form { display: flex; flex-direction: column; gap: 14px; width: min(90vw, 420px); }
+  h1 { margin: 0; }
+  input, button { font-size: 1.2rem; padding: 12px; border-radius: 10px; border: 1px solid #c4a060; }
+  input { background: #182a42; color: #f5ead2; }
+  button { background: #c4a060; color: #0f1c2e; font-weight: 700; }
+  p { color: #a9b4c4; margin: 0; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Consola de mesa</h1>
+  <p>Dirección del host (aparece en el tablero):</p>
+  <input id="host" inputmode="url" autocomplete="off" placeholder="192.168.50.105:8642" />
+  <button type="submit">Conectar</button>
+</form>
+<script>
+  // La app solo es un envoltorio: carga la consola que sirve el host por HTTP en la red local.
+  const input = document.getElementById("host");
+  try { input.value = localStorage.getItem("gc-host") || "192.168.50.105:8642"; } catch { input.value = "192.168.50.105:8642"; }
+  document.getElementById("f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const host = input.value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    try { localStorage.setItem("gc-host", host); } catch {}
+    location.href = "http://" + host + "/consola";
+  });
+</script>
+</body>
+</html>

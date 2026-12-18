@@ -1,0 +1,25 @@
+[package]
+name = "s1-red"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Spike S1 de Geoconquista: servidor en Rust, pantallas web por la red local y app de tablet. Código desechable."
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Archivos de las pantallas dentro del ejecutable.
+rust-embed = "8"
+mime_guess = "2"
+# QR con la dirección para los móviles.
+qrcode = "0.15"
+# Descubrir la IP de la red local.
+local-ip-address = "0.6"
+# Dados con semilla, como en el motor.
+rand_chacha = "0.10"
+# Tipos de TypeScript generados desde Rust.
+ts-rs = "12"

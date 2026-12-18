@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.moscodj.geoconquista.consola",
+  "appName": "Geoconquista Consola",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  }
+}

@@ -1,0 +1,53 @@
+/* Estilo mínimo de sala de guerra para el spike. No es el diseño definitivo. */
+:root {
+  --fondo: #0f1c2e;
+  --panel: #182a42;
+  --texto: #f5ead2;
+  --tenue: #a9b4c4;
+  --laton: #c4a060;
+  --ok: #4caf7d;
+  --aviso: #e6a23c;
+  --mal: #d9534f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); font-family: system-ui, sans-serif; }
+#app { min-height: 100%; }
+.titulo { margin: 0.2em 0; font-weight: 700; letter-spacing: 0.02em; }
+.info { color: var(--tenue); font-size: 1.1rem; min-height: 1.5em; text-align: center; }
+.nota { color: var(--tenue); font-size: 0.85rem; }
+
+.estado { position: fixed; top: 12px; right: 12px; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; z-index: 10; }
+.estado.sincronizada { background: var(--ok); color: #08110c; }
+.estado.conectando { background: var(--aviso); color: #1a1205; }
+.estado.desconectada { background: var(--mal); color: #fff; }
+
+/* Dados */
+.dados { display: flex; gap: 18px; justify-content: center; margin: 16px 0; }
+.dado { width: 72px; height: 72px; background: #f3ead6; border-radius: 14px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 10px; box-shadow: inset 0 -4px 0 #c9b98f, 0 6px 14px #0008; }
+.dado .punto { width: 70%; height: 70%; margin: auto; border-radius: 50%; background: #8a6a2c; }
+.dados.grandes .dado { width: 150px; height: 150px; border-radius: 26px; padding: 20px; }
+.dados.pequenos .dado { width: 56px; height: 56px; padding: 8px; }
+.rodando .dado { animation: rodar 0.18s linear infinite; }
+@keyframes rodar { 0% { transform: rotate(-12deg) translateY(-4px); } 50% { transform: rotate(10deg) translateY(3px); } 100% { transform: rotate(-12deg) translateY(-4px); } }
+
+/* Jugador: toda la pantalla es la zona de lanzamiento */
+.zona-lanzar { height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; touch-action: none; user-select: none; -webkit-user-select: none; padding: 24px; }
+.zona-lanzar.lanzado { background: #1d3354; }
+.flecha { font-size: 5rem; color: var(--laton); animation: subir 1.4s ease-in-out infinite; }
+@keyframes subir { 0%, 100% { transform: translateY(10px); opacity: 0.6; } 50% { transform: translateY(-10px); opacity: 1; } }
+.pista { font-size: 1.3rem; text-align: center; }
+
+/* Consola */
+.mesa { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.boton { background: var(--panel); color: var(--texto); border: 1px solid var(--laton); border-radius: 10px; padding: 10px 18px; font-size: 1rem; }
+
+/* Tablero */
+.tablero { display: flex; gap: 32px; padding: 32px; flex-wrap: wrap; }
+.columna { display: flex; flex-direction: column; align-items: center; }
+.columna.ancha { flex: 1; min-width: 320px; align-items: stretch; }
+.qr { width: 300px; height: 300px; border: 8px solid var(--laton); border-radius: 8px; }
+.url { font-family: ui-monospace, monospace; font-size: 1.1rem; }
+.dispositivos { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.dispositivos th, .dispositivos td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #2a3d5a; }
+.dispositivos tr.desconectado { opacity: 0.5; }
