@@ -46,7 +46,7 @@ A **narrator** or “international news announcer” announces public events.
 - **No-Internet mode constraint:** voice cannot be generated during the game. Every line is generated in advance and bundled with the application.
 - **Consequence:** the narrator cannot say the free-text name each player typed. There are two options:
   - (a) generic lines (“A power has completed a bloc!”);
-  - (b) a fixed catalog of power names tied to the color or the emblem (for example, “the Amber Power”), combined with pre-recorded segments: power + action + region. With 6 powers and 24 regions the catalog is manageable.
+  - (b) a fixed catalog of power names tied to the color or the emblem (for example, “Hurricane”, D-38), combined with pre-recorded segments: power + action + region. With 6 powers and 24 regions the catalog is manageable.
 
   Recommendation: (b) for the main actions and (a) for the rest. For this, power names have to be fixed content, and that is decided in `ux/lobby.md`.
 - **Languages (D-30):** the project only produces voices in Spanish. If the community contributes a catalog of lines in English, it is used in English rooms; otherwise the Spanish one plays (`product/localization.md` §4).

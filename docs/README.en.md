@@ -12,7 +12,7 @@ The approved documentation is the contract between design, implementation and te
 | G1 | v0 rules approved (E1) | **`APROBADO`** by the creator, 2026-11-06 |
 | G2a | Stack, local network and persistence validated on a laptop (ADR-001) | **`APROBADO`** by the creator, 2026-12-17 |
 | G2b | Raspberry Pi 5 hardware validated (ADR-002) | Not started |
-| G3 | **Product code** (`apps/`, `packages/`, `tools/`) | Not started |
+| G3 | **Product code** (`apps/`, `packages/`, `tools/`) | **`APROBADO`** by the creator, 2026-12-17 |
 
 Stages and exit criteria: [roadmap/milestones.md](roadmap/milestones.en.md).
 
@@ -54,6 +54,14 @@ Stages and exit criteria: [roadmap/milestones.md](roadmap/milestones.en.md).
 | D-32 | 2026-12-17 | **Reference host: Raspberry Pi 5 with SSD.** It is the one used in S2 and at G2b, including the power-cut test. A Pi 4 with an SD card remains a possible “minimum hardware” for the community, to be tested later. The Pi 4 with a built-in screen is not used: the board goes on a large TV. |
 | D-33 | 2026-12-17 | **G2a approved:** ADR-001 is approved with the evidence from S1, S3 and S4. Rust for server, engine, protocol and simulator; web screens in TypeScript; tablet app with Capacitor; SQLite in WAL with `synchronous=FULL`. The no-Internet mode with Android is resolved at G2b (ADR-002). |
 | D-34 | 2026-12-17 | **Three network modes:** (1) **home network**: everything joins the Wi-Fi where the game is played; (2) **Pi hotspot**: the Pi, connected to the Internet by Ethernet, creates its own network and shares the Internet with the players; (3) **offline**: the Pi creates its network without Internet, only for playing, and answers the connectivity checks so Android does not switch to mobile data. No concurrent Wi-Fi mode and no USB adapters. **Proposal, to be specified in E3 and tested at G2b:** configure the Pi's network from the tablet (“Host settings”); the Pi boots in mode 3 if it knows no network; settings can only be changed outside a game and from a paired console. |
+| D-35 | 2026-12-17 | **Screen framework: Svelte 5**, with TypeScript and Vite. On the same test screen it weighs 14.5 KB compressed versus 68.5 KB for React 19; its fine-grained reactivity fits receiving the full view on every change, and it comes with built-in animations. Astro is ruled out for the game, which is 100% interactive; it could serve for a future project website. For graphics and animation, framework-independent libraries are used (GSAP, Pixi or three.js). |
+| D-36 | 2026-12-17 | **Slice scope (E5) approved** as proposed in `architecture/system-context.md` §5: all the v0 rules, only the “The Leak” card, `familiar_u18` content in Spanish and English, and network modes 1 and 3; mode 2, treaties, the other decks and the +18 modes are left for E6. **The trade-off of mode 3 is accepted:** while the players are on the game network without Internet, their other apps will not have a connection; this is explained in the lobby. |
+| D-37 | 2026-12-17 | **Screens (E3 batch 2):** free player name with a maximum of 16 characters; board layout with the turn at the top, the map and the track in the center and the players at the bottom; ranking only at the end; “roll for a player” after 15 s without rolling; 3D dice on the tablet, their smoothness to be validated; phone with “Now” and three tabs; “discreet mode” available and off by default. **Security among friends approved:** 4-digit PIN, 60 s lockout after 5 failed attempts and a console paired with a single-use code. The power names are chosen in D-38. |
+| D-38 | 2026-12-17 | **Power names: natural disasters.** Orange, El Incendio (*Wildfire*); sky blue, El Granizo (*Hail*); green, El Terremoto (*Earthquake*); yellow, El Rayo (*Lightning*); vermilion, El Huracán (*Hurricane*); orchid, El Tornado (*Tornado*). The narrator uses them like this: “Hurricane conquers Brazil”. Animals that are the national emblem of any country in the game are avoided. **List replaced by D-39.** |
+| D-39 | 2026-12-17 | **Final power names**, natural disasters paired with their color: orange, **El Terremoto** (*Earthquake*); sky blue, **El Tsunami** (*Tsunami*); green, **El Tornado** (*Tornado*); yellow, **El Rayo** (*Lightning*); vermilion, **El Volcán** (*Volcano*); orchid, **El Huracán** (*Hurricane*). Replaces the D-38 list. |
+| D-40 | 2026-12-17 | **Exhausted deck:** its discard pile is shuffled with the seeded generator; if there is no discard pile either, the space has no effect. Added to FS-001 §4. **Slice:** 8 copies of “The Leak” in the Mail deck. |
+| D-41 | 2026-12-17 | **Languages:** the FS-009 split is approved (room language for the board, the console and the narrator; each player's own language on their phone). **Art:** the same art for all modes, including the +18 ones. |
+| D-42 | 2026-12-17 | **G3 approved:** the E3 documents are approved (FS-010 to FS-020, the test strategy, the acceptance matrix, the session plan and the glossary). Product code is authorized within what the approved specs cover. E4 begins. |
 
 ### Virtual dice: technical note (D-08 and D-13, `PROPUESTO` until G1)
 
@@ -85,9 +93,10 @@ Legend: ✅ exists · ⏳ planned for the stage shown.
 ### Governance and product
 - ✅ [decisions/ADR-000-gobernanza.md](decisions/ADR-000-gobernanza.en.md): documentation and agent rules. `APROBADO`
 - ✅ [decisions/ADR-003-licencias.md](decisions/ADR-003-licencias.en.md): licenses and contributions. `APROBADO` (D-26, D-27)
-- ✅ [product/localization.md](product/localization.en.md) (FS-009): game languages. `PROPUESTO`
+- ✅ [product/localization.md](product/localization.en.md) (FS-009): game languages. `APROBADO` (G3)
 - ✅ [product/vision.md](product/vision.en.md): vision, pillars, requirements and limits. `APROBADO`
 - ✅ [roadmap/milestones.md](roadmap/milestones.en.md): stages, gates and status. `APROBADO`
+- ✅ [glossary.md](glossary.en.md): glossary and translation guide (D-29). `APROBADO` (G3)
 - ✅ [roadmap/plan-de-arranque.md](roadmap/plan-de-arranque.md): consolidated plan from the debate, with the revisions of 2026-11-04 and 2026-11-05. Reference, not a spec; the D-## decisions prevail over it.
 
 ### Gameplay (E1, v0 rules)
@@ -104,13 +113,21 @@ Legend: ✅ exists · ⏳ planned for the stage shown.
 ### Architecture (E2/E3)
 - ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.en.md): technology and clients (Rust for server and engine, web in TypeScript). `APROBADO` (G2a, D-33)
 - ⏳ `decisions/ADR-002-pantalla-publica.md` (with the evidence from S2)
-- ⏳ `architecture/system-context.md`, `authority-and-privacy.md`, `protocol.md`, `persistence.md`, `offline-lan.md` and `deployment.md`
+- ✅ [architecture/system-context.md](architecture/system-context.en.md) (FS-010): components, flow of a command and slice scope. `APROBADO` (G3)
+- ✅ [architecture/authority-and-privacy.md](architecture/authority-and-privacy.en.md) (FS-011): roles, sessions, visibility and disclosure matrix. `APROBADO` (G3)
+- ✅ [architecture/protocol.md](architecture/protocol.en.md) (FS-012): messages, idempotency, reconnection and errors. `APROBADO` (G3)
+- ✅ [architecture/persistence.md](architecture/persistence.en.md) (FS-013): events, snapshots and recovery. `APROBADO` (G3)
+- ✅ [architecture/offline-lan.md](architecture/offline-lan.en.md) (FS-014): network modes, joining by QR and Android without Internet. `APROBADO` (G3)
+- ✅ [architecture/deployment.md](architecture/deployment.en.md) (FS-015): executable, service, versions and console app. `APROBADO` (G3)
 
 ### UX (E3)
-- ⏳ `ux/public-display.md`, `admin-tablet.md`, `player-mobile.md` and `lobby.md`
+- ✅ [ux/lobby.md](ux/lobby.en.md) (FS-016): create, join, pair the console and start. `APROBADO` (G3)
+- ✅ [ux/public-display.md](ux/public-display.en.md) (FS-017): public board. `APROBADO` (G3)
+- ✅ [ux/admin-tablet.md](ux/admin-tablet.en.md) (FS-018): table console. `APROBADO` (G3)
+- ✅ [ux/player-mobile.md](ux/player-mobile.en.md) (FS-019): player's phone. `APROBADO` (G3)
 
 ### Content (E3/E6)
-- ⏳ `content/card-catalog-and-governance.md`
+- ✅ [content/card-catalog-and-governance.md](content/card-catalog-and-governance.en.md) (FS-020): content format, decks and editorial governance. `APROBADO` (G3)
 
 ### Art and audio (line A, in parallel)
 - ✅ [assets/art-direction.md](assets/art-direction.en.md): art direction. `PROPUESTO`
@@ -118,7 +135,9 @@ Legend: ✅ exists · ⏳ planned for the stage shown.
 - ✅ [assets/pipeline.md](assets/pipeline.en.md): tools, workflow, manifest and licenses. `PROPUESTO`
 
 ### Testing (E3)
-- ⏳ `testing/test-strategy.md`, `acceptance-matrix.md` and `playtest-plan.md`
+- ✅ [testing/test-strategy.md](testing/test-strategy.en.md): test levels and continuous integration. `APROBADO` (G3)
+- ✅ [testing/acceptance-matrix.md](testing/acceptance-matrix.en.md): the 110 acceptance criteria with their test and their stage. `APROBADO` (G3)
+- ✅ [testing/playtest-plan.md](testing/playtest-plan.en.md): sessions with people. `APROBADO` (G3)
 
 ### Templates
 - ✅ [templates/feature-spec.md](templates/feature-spec.en.md), [templates/adr.md](templates/adr.en.md), [templates/card.md](templates/card.en.md), [templates/asset-brief.md](templates/asset-brief.en.md) and [templates/session-report.md](templates/session-report.en.md)

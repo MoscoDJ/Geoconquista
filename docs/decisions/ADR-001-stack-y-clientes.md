@@ -103,5 +103,5 @@ Rama `spike/s1`, carpeta `spikes/s1-red/`; el informe completo está en su `READ
 ## Pendiente
 
 - S4 en la Pi, con prueba de corte de corriente, y la Pi como punto de acceso para el modo sin Internet: G2b (ADR-002).
-- Framework de interfaz (React o Svelte) y formato de los datos de contenido: en E3.
+- ~~Framework de interfaz~~: Svelte 5 (D-35). Formato de los datos de contenido: en E3.
 - Pantalla pública en la Pi: ADR-002, con S2.

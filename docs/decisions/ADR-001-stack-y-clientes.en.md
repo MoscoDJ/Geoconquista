@@ -105,5 +105,5 @@ Branch `spike/s1`, folder `spikes/s1-red/`; the full report is in its `README.md
 ## Pending
 
 - S4 on the Pi, with a power-cut test, and the Pi as an access point for the no-Internet mode: G2b (ADR-002).
-- UI framework (React or Svelte) and content data format: in E3.
+- ~~UI framework~~: Svelte 5 (D-35). Content data format: in E3.
 - Public screen on the Pi: ADR-002, with S2.

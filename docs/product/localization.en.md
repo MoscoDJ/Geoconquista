@@ -5,10 +5,10 @@
 | Field | Value |
 |---|---|
 | ID | FS-009 |
-| Status | `PROPUESTO` |
+| Status | **`APROBADO`** by the creator, 2026-12-17 (G3, D-42) |
 | Date | 2026-11-06 |
 | Sources | D-28 (bilingual game); D-30 (native Spanish; texts in both languages; English voices and images with text from the community); D-17 (narrator); `AGENTS.md` §6 (texts in structured content) |
-| Approval | Pending the creator |
+| Approval | Creator, 2026-12-17 (G3, D-42) |
 
 **Geoconquista is a native Spanish game** (D-30). The project produces **all texts in Spanish and English**. **Voices and images with text** are produced only in Spanish; their English versions are contributed by the community.
 
@@ -42,7 +42,7 @@ So, at a mixed table, public information appears in one language and each person
 - **Structured content** (cards, dares, deck and space names): each text has one entry per language. Spanish and English are mandatory; the others are optional.
 - **Truth or Dare** is adapted culturally, not translated word for word. Each language has its own editorial review (P-12).
 - **Countries:** the ID is the ISO code (`MEX`) in every language; the name is translated (“México” / “Mexico”).
-- **Powers:** the fixed name of each color is translated (“Potencia Ámbar” / “Amber Power”).
+- **Powers:** the fixed name of each color is translated (“El Huracán” / “Hurricane”, D-38).
 - **“Geoconquista” is not translated.**
 - **Numbers:** formatted per language (thousands and decimal separators).
 
@@ -68,5 +68,5 @@ So, at a mixed table, public information appears in one language and each person
 
 ## 8. Questions for the creator
 
-1. Is this split OK: room language for public information and each player's own language on their phone?
+1. ~~Language split?~~ Approved (D-41).
 2. ~~Do we explore English voices?~~ No: only Spanish voices; the others are contributed by the community (D-30).

@@ -5,7 +5,7 @@
 | ID | FS-001 |
 | Estado | **`APROBADO`** por el creador, 2026-11-06 (G1). Provisional para el slice: las cifras se ajustan con el simulador sin nueva aprobación; cambiar una regla exige actualizar este documento y aprobarlo otra vez |
 | Fecha | 2026-11-06 |
-| Fuentes | Plan de arranque H-02, DEC-06 y §6.2.1; D-08, D-13; observaciones de la revisión del 2026-11-04 (4 y 5) |
+| Fuentes | Plan de arranque H-02, DEC-06 y §6.2.1; D-08, D-13; observaciones de la revisión del 2026-11-04 (4 y 5); D-40 |
 | Aprobación | Creador, 2026-11-06 (G1, D-25) |
 
 ## 1. Preparación
@@ -46,6 +46,7 @@ Una **ronda** es un turno de cada jugador, en el orden de asiento. Cada turno ti
 - Máximo `max_cartas_en_mano` = 3. Si roba una cuarta, elige una para descartar.
 - Se juega como máximo **una carta por turno**, en la fase 5 del propio turno. Jugarla **no** consume la acción estratégica.
 - Las cartas guardadas son el «poder» que permite pedir asilo (`victory-and-endgame.md` §3).
+- **Mazo agotado** (D-40): se barajan sus descartes con el generador con semilla y forman un mazo nuevo. Si tampoco hay descartes, la casilla no tiene efecto.
 
 ## 5. La consola
 
@@ -59,6 +60,7 @@ La consola (tablet) muestra la partida y la caída de los dados, resuelve las ca
 - **AC-001.4:** un jugador con 3 cartas que roba una cuarta termina con 3 cartas, después de elegir cuál descarta.
 - **AC-001.5:** jugar una carta en la fase 5 no impide hacer después la acción estratégica del mismo turno.
 - **AC-001.6:** la vista pública y la de la consola muestran el número de cartas de cada jugador y nunca su contenido.
+- **AC-001.7:** al robar de un mazo vacío con descartes, los descartes se barajan con la semilla y se roba del mazo nuevo; sin descartes, la casilla no tiene efecto.
 
 ## 7. Preguntas para el creador
 

@@ -106,4 +106,4 @@ Para que A funcione hay que contener sus tres riesgos:
 1. ~~¿Qué dirección se adopta?~~ A (D-11).
 2. ~~¿Objeto físico o interfaz plana?~~ Objeto físico: mesa de guerra con marco de latón; el mapa vectorial va encima (D-19).
 3. ~~¿Ilustración a página completa o viñeta?~~ Página completa con el texto encima, como «Filtración» (D-19).
-4. ¿Cuánto cambia el arte entre `familiar_u18` y los modos +18?
+4. ~~¿Cuánto cambia el arte entre modos?~~ Nada: el mismo arte para todos (D-41).

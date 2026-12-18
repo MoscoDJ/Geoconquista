@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | ID | FS-009 |
-| Estado | `PROPUESTO` |
+| Estado | **`APROBADO`** por el creador, 2026-12-17 (G3, D-42) |
 | Fecha | 2026-11-06 |
 | Fuentes | D-28 (juego bilingüe); D-30 (nativo en español; textos en los dos idiomas; voces e imágenes con texto en inglés, de la comunidad); D-17 (narrador); `AGENTS.md` §6 (textos en contenido estructurado) |
-| Aprobación | Pendiente del creador |
+| Aprobación | Creador, 2026-12-17 (G3, D-42) |
 
 **Geoconquista es un juego nativo en español** (D-30). El proyecto produce **todos los textos en español y en inglés**. Las **voces y las imágenes con texto** se producen solo en español; sus versiones en inglés las aporta la comunidad.
 
@@ -40,7 +40,7 @@ Así, en una mesa mixta, lo público sale en un idioma y cada persona lee lo pri
 - **Contenido estructurado** (cartas, retos, nombres de mazos y casillas): cada texto tiene una entrada por idioma. El español y el inglés son obligatorios; los demás, opcionales.
 - **Verdad o Reto** se adapta culturalmente, no se traduce palabra por palabra. Cada idioma tiene su propia revisión editorial (P-12).
 - **Países:** el ID es el código ISO (`MEX`) en todos los idiomas; el nombre se traduce («México» / «Mexico»).
-- **Potencias:** el nombre fijo de cada color se traduce («Potencia Ámbar» / «Amber Power»).
+- **Potencias:** el nombre fijo de cada color se traduce («El Huracán» / «Hurricane», D-38).
 - **«Geoconquista» no se traduce.**
 - **Números:** formato por idioma (separador de miles y decimales).
 
@@ -66,5 +66,5 @@ Así, en una mesa mixta, lo público sale en un idioma y cada persona lee lo pri
 
 ## 8. Preguntas para el creador
 
-1. ¿Te parece bien el reparto: idioma de sala para lo público e idioma propio en cada móvil?
+1. ~~¿Reparto de idiomas?~~ Aprobado (D-41).
 2. ~~¿Exploramos voces en inglés?~~ No: solo voces en español; las demás las aporta la comunidad (D-30).

@@ -108,4 +108,4 @@ For A to work, its three risks must be contained:
 1. ~~Which direction is adopted?~~ A (D-11).
 2. ~~Physical object or flat interface?~~ Physical object: a war table with a brass frame; the vector map goes on top (D-19).
 3. ~~Full-page illustration or vignette?~~ Full page with the text on top, like “The Leak” (D-19).
-4. How much does the art change between `familiar_u18` and the 18+ modes?
+4. ~~How much does the art change between modes?~~ Not at all: the same art for all of them (D-41).

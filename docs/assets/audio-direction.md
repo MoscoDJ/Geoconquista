@@ -44,7 +44,7 @@ Un **narrador** o «locutor de noticias internacionales» anuncia los eventos p�
 - **Restricción del modo sin Internet:** no se puede generar voz durante la partida. Todas las frases se generan antes y se incluyen en la aplicación.
 - **Consecuencia:** el narrador no puede decir el nombre libre que escribió cada jugador. Hay dos opciones:
   - (a) frases genéricas («¡Una potencia ha completado un bloque!»);
-  - (b) un catálogo fijo de nombres de potencia ligados al color o al emblema (por ejemplo, «la Potencia Ámbar»), combinado con segmentos pregrabados: potencia + acción + región. Con 6 potencias y 24 regiones el catálogo es manejable.
+  - (b) un catálogo fijo de nombres de potencia ligados al color o al emblema (por ejemplo, «El Huracán», D-38), combinado con segmentos pregrabados: potencia + acción + región. Con 6 potencias y 24 regiones el catálogo es manejable.
 
   Recomendación: (b) para las acciones principales y (a) para el resto. Para esto los nombres de potencia tienen que ser contenido fijo, y eso se decide en `ux/lobby.md`.
 - **Idiomas (D-30):** el proyecto solo produce voces en español. Si la comunidad aporta un catálogo de frases en inglés, se usa en las salas en inglés; si no, suena el español (`product/localization.md` §4).
