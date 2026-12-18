@@ -1,0 +1,20 @@
+[package]
+name = "s4-persistencia"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Spike S4 de Geoconquista: persistencia duradera en SQLite ante caídas del proceso. Código desechable."
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+# SQLite incluido en el ejecutable ("bundled"): no depende del SQLite del sistema.
+rusqlite = { version = "0.44", features = ["bundled"] }
+# Serialización de comandos, eventos y estado a JSON.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Generador aleatorio determinista con semilla (el mismo que usará el motor).
+rand_chacha = "0.10"
+
+[profile.release]
+# Información de depuración en release: útil si algo falla durante la tortura.
+debug = 1
