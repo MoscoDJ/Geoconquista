@@ -22,7 +22,7 @@ E0 ──┬─► E1: v0 rules / G1 ──────────────�
 |---|---|---|---|
 | **E0. Governance and vision** | ADR-000, `AGENTS.md`, skill, `docs/README.md`, `vision.md` and this document | **G0:** the creator approves ADR-000 and the vision; the spikes and the art and audio exploration are authorized | **Completed:** G0 approved on 2026-11-05 |
 | **E1. v0 rules** | Gameplay documents for the slice, `parameters.md`, the country map (D-06) as data, political asylum (D-09) and the edge-case scenarios as executable cases | **G1:** the creator approves the v0 rules as provisional for the slice | **Completed:** G1 approved on 2026-11-06 (FS-001 to FS-008) |
-| **E2. Spikes** | S1 (phones and Android tablet app on the local network), S2 (Pi 5 and kiosk), S3 (router without WAN), S4 (durable SQLite) | **G2a:** ADR-001 with evidence on a laptop. **G2b:** ADR-002 with evidence on the Pi | Authorized |
+| **E2. Spikes** | S1 (phones and Android tablet app on the local network), S2 (Pi 5 and kiosk), S3 (router without WAN), S4 (durable SQLite). The spikes' server is built in Rust (D-31, ADR-001) | **G2a:** ADR-001 with evidence on a laptop. **G2b:** ADR-002 with evidence on the Pi | Authorized |
 | **E3. Slice documentation** | Architecture, protocol, UX of the three surfaces, minimum content, test strategy and acceptance matrix | **G3:** code authorization | Pending G2a |
 | **E4. Engine, simulator and viewer** | `engine`, `protocol` and `content` with tests; simulator with bots; development viewer | Engine ACs green and a simulator report that sets the variant and the parameters | — |
 | **E5. Vertical slice** | Server, client with 3 routes and Android console app; sessions with people | Acceptance session with 4 people on the Pi 5, without WAN | — |

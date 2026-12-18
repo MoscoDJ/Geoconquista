@@ -50,6 +50,7 @@ Stages and exit criteria: [roadmap/milestones.md](roadmap/milestones.en.md).
 | D-28 | 2026-11-06 | **Bilingual game, Spanish and English:** interface, cards, dares, names and narrator. Localization rules in `product/localization.md`. **Refined by D-30.** |
 | D-29 | 2026-11-06 | **Bilingual documentation:** **Spanish is the canonical version** (it is written and approved in Spanish; if they differ, Spanish prevails). Each document has its English translation in a sibling file `<name>.en.md`, updated in the same change. Everything is translated except the startup plan, which remains as a historical file in Spanish, and `Contexto/`. |
 | D-30 | 2026-11-06 | **The game is native Spanish.** The project produces **all texts in Spanish and English** (interface, cards, dares and names). **Voices and images with text** are produced only in Spanish; the English versions are contributed by the community. The documentation remains bilingual (D-29). |
+| D-31 | 2026-12-17 | **Technology (creator's preference):** the server, the rules engine, the protocol and the simulator are built in **Rust**; the three screens (board, console and phone) remain web in **TypeScript**, and the tablet an Android app that wraps that web. Reason: stability and execution speed; also, the creator practices Rust. Replaces the TypeScript-everywhere recommendation (DEC-04). Approved in ADR-001 with the evidence from the spikes. |
 
 ### Virtual dice: technical note (D-08 and D-13, `PROPUESTO` until G1)
 
@@ -98,7 +99,8 @@ Legend: ✅ exists · ⏳ planned for the stage shown.
 - ⏳ `gameplay/diplomacy.md`, `game-modes.md` and `truth-or-dare.md` (E3/E6)
 
 ### Architecture (E2/E3)
-- ⏳ `decisions/ADR-001-stack-y-clientes.md` and `ADR-002-pantalla-publica.md` (with evidence from the spikes)
+- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.en.md): technology and clients (Rust for server and engine, web in TypeScript). `PROPUESTO`; S4 passed, S1 and S3 pending
+- ⏳ `decisions/ADR-002-pantalla-publica.md` (with the evidence from S2)
 - ⏳ `architecture/system-context.md`, `authority-and-privacy.md`, `protocol.md`, `persistence.md`, `offline-lan.md` and `deployment.md`
 
 ### UX (E3)

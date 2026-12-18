@@ -67,5 +67,5 @@ The full procedure is in the `documentation-first` skill (`.claude/skills/docume
 ## 8. Git
 
 - Commits and PR descriptions **carry no attribution** to any assistant: no `Co-Authored-By`, no “Generated with”, and no variant of them. The message ends on its last line of content.
-- Commits or pushes are made only when the creator asks for them.
+- Commits or pushes are made only when the creator asks for them. Changes are grouped by **complete feature or unit of work**: no commit or push for each small adjustment; minor fixes wait for the next feature commit.
 - The creator's commits, including those an agent makes on their behalf, do **not** carry `Signed-off-by`: the creator is the rights holder and does not sign the DCO. The DCO (`git commit -s`) is for external contributions (ADR-003, `CONTRIBUTING.md`).

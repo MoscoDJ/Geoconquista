@@ -23,6 +23,19 @@ Las reglas completas para quien programa, también si usas agentes de IA, están
 
 La documentación está en español y en inglés. El español es la versión de referencia: cada documento `nombre.md` tiene su traducción `nombre.en.md`. Si cambias un documento, actualiza las dos versiones; si solo escribes en inglés, no pasa nada: indícalo en el *pull request* y se traduce al español durante la revisión. El juego es nativo en español y tiene todos sus textos también en inglés. Las **voces y las imágenes con texto** solo se producen en español: si quieres que la versión en inglés tenga narrador o imágenes en inglés, ¡tus aportaciones son bienvenidas! Ver [docs/product/localization.md](docs/product/localization.md).
 
+## Entorno de desarrollo
+
+Provisional hasta que se apruebe ADR-001 (`docs/decisions/ADR-001-stack-y-clientes.md`).
+
+| Herramienta | Para qué | Versión probada | Comprobar |
+|---|---|---|---|
+| Rust estable (con `rustup`), con `rustfmt` y `clippy` | Servidor, motor de reglas y simulador | 1.100 | `rustc --version`, `cargo clippy --version`, `rustfmt --version` |
+| Node.js LTS y pnpm | Pantallas web (tablero, consola y móvil) | Node 24, pnpm 12 | `node -v`, `pnpm -v` |
+| JDK 17, Android SDK (`ANDROID_HOME`) y `adb` | Solo para compilar la app de la tablet | JDK 17, SDK 36–37 | `java -version`, `adb version`, `echo $ANDROID_HOME` |
+| SQLite (línea de comandos, opcional) | Inspeccionar partidas guardadas | 3.50 | `sqlite3 --version` |
+
+Si falta algo: `rustup component add rustfmt clippy` añade las herramientas de Rust, y `corepack enable pnpm` activa pnpm con Node. Para compilar para la Raspberry Pi hará falta además el destino `aarch64-unknown-linux-gnu`; se documentará con ADR-002.
+
 ## Firma tus commits (DCO)
 
 Usamos el [Developer Certificate of Origin](DCO): con cada commit certificas que tienes derecho a aportar ese trabajo bajo la licencia del proyecto. Firma cada commit con:

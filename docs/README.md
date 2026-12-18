@@ -48,6 +48,7 @@ Etapas y criterios de salida: [roadmap/milestones.md](roadmap/milestones.md).
 | D-28 | 2026-11-06 | **Juego bilingüe, español e inglés:** interfaz, cartas, retos, nombres y narrador. Reglas de localización en `product/localization.md`. **Precisado por D-30.** |
 | D-29 | 2026-11-06 | **Documentación bilingüe:** el **español es la versión canónica** (se escribe y se aprueba en español; si difieren, manda el español). Cada documento tiene su traducción al inglés en un archivo hermano `<nombre>.en.md`, actualizada en el mismo cambio. Se traduce todo salvo el plan de arranque, que queda como archivo histórico en español, y `Contexto/`. |
 | D-30 | 2026-11-06 | **El juego es nativo en español.** El proyecto produce **todos los textos en español y en inglés** (interfaz, cartas, retos y nombres). Las **voces y las imágenes con texto** se producen solo en español; las versiones en inglés las aporta la comunidad. La documentación sigue siendo bilingüe (D-29). |
+| D-31 | 2026-12-17 | **Tecnología (preferencia del creador):** el servidor, el motor de reglas, el protocolo y el simulador se hacen en **Rust**; las tres pantallas (tablero, consola y móvil) siguen siendo web en **TypeScript**, y la tablet, una app Android que empaqueta esa web. Motivo: estabilidad y velocidad de ejecución; además, el creador practica Rust. Sustituye a la recomendación de TypeScript en todo (DEC-04). Se aprueba en ADR-001 con la evidencia de los spikes. |
 
 ### Dados virtuales: nota técnica (D-08 y D-13, `PROPUESTO` hasta G1)
 
@@ -96,7 +97,8 @@ Leyenda: ✅ existe · ⏳ previsto en la etapa indicada.
 - ⏳ `gameplay/diplomacy.md`, `game-modes.md` y `truth-or-dare.md` (E3/E6)
 
 ### Arquitectura (E2/E3)
-- ⏳ `decisions/ADR-001-stack-y-clientes.md` y `ADR-002-pantalla-publica.md` (con evidencias de los spikes)
+- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.md): tecnología y clientes (Rust en servidor y motor, web en TypeScript). `PROPUESTO`; S4 superado, faltan S1 y S3
+- ⏳ `decisions/ADR-002-pantalla-publica.md` (con la evidencia de S2)
 - ⏳ `architecture/system-context.md`, `authority-and-privacy.md`, `protocol.md`, `persistence.md`, `offline-lan.md` y `deployment.md`
 
 ### UX (E3)

@@ -3,7 +3,7 @@
 .env.*
 !.env.example
 
-# Material de origen (ADR-000: pendiente decidir si se publica)
+# Material de origen: solo en local (D-10)
 Contexto/
 
 # Exploración de arte y audio (ADR-000 §10)
@@ -14,6 +14,7 @@ node_modules/
 dist/
 build/
 coverage/
+target/
 *.log
 
 # Editor y sistema
@@ -24,3 +25,6 @@ Thumbs.db
 
 # Configuración local de Claude Code (permisos personales)
 .claude/settings.local.json
+
+# Conflictos de Syncthing (el proyecto se sincroniza entre máquinas)
+*.sync-conflict-*

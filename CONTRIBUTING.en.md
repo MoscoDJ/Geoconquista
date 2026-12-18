@@ -25,6 +25,19 @@ The full rules for those who program, including if you use AI agents, are in [AG
 
 The documentation is in Spanish and English. Spanish is the reference version: each document `name.md` has its translation `name.en.md`. If you change a document, update both versions; if you only write in English, that's fine: say so in the *pull request* and it will be translated into Spanish during review. The game is native Spanish and has all its texts in English too. **Voices and images with text** are only produced in Spanish: if you want the English version to have an English narrator or English images, your contributions are welcome! See [docs/product/localization.md](docs/product/localization.en.md).
 
+## Development environment
+
+Provisional until ADR-001 is approved (`docs/decisions/ADR-001-stack-y-clientes.md`).
+
+| Tool | What for | Tested version | Check |
+|---|---|---|---|
+| Stable Rust (with `rustup`), with `rustfmt` and `clippy` | Server, rules engine and simulator | 1.100 | `rustc --version`, `cargo clippy --version`, `rustfmt --version` |
+| Node.js LTS and pnpm | Web screens (board, console and phone) | Node 24, pnpm 12 | `node -v`, `pnpm -v` |
+| JDK 17, Android SDK (`ANDROID_HOME`) and `adb` | Only to build the tablet app | JDK 17, SDK 36–37 | `java -version`, `adb version`, `echo $ANDROID_HOME` |
+| SQLite (command line, optional) | Inspect saved games | 3.50 | `sqlite3 --version` |
+
+If something is missing: `rustup component add rustfmt clippy` adds the Rust tools, and `corepack enable pnpm` enables pnpm with Node. Building for the Raspberry Pi will also need the `aarch64-unknown-linux-gnu` target; it will be documented with ADR-002.
+
 ## Sign your commits (DCO)
 
 We use the [Developer Certificate of Origin](DCO): with each commit you certify that you have the right to contribute that work under the project's license. Sign each commit with:

@@ -225,6 +225,8 @@ D-02 es una preferencia expresada, no la aprobación de un stack: la elección c
 - **Destino:** `docs/decisions/ADR-001-stack-y-clientes.md`.
 
 ### DEC-04: Stack tecnológico
+
+> **Sustituida por D-31 (2026-12-17):** servidor, motor, protocolo y simulador en Rust; pantallas web en TypeScript. Ver `docs/decisions/ADR-001-stack-y-clientes.md`.
 Matriz ponderada preliminar. Las puntuaciones (1–5) son **juicio preliminar de los participantes** y se recalibran con las mediciones de S1 y S2.
 
 | Criterio (peso) | A. Flutter nativo en todo | B. Servidor y motor en Dart + clientes Flutter Web | C. Servidor y motor en TypeScript (Node) + clientes web ligeros |
