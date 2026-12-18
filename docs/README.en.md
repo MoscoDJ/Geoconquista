@@ -10,7 +10,7 @@ The approved documentation is the contract between design, implementation and te
 |---|---|---|
 | G0 | Kickoff: governance, vision, spikes and art and audio exploration | **`APROBADO`** (approved) by the creator, 2026-11-05 |
 | G1 | v0 rules approved (E1) | **`APROBADO`** by the creator, 2026-11-06 |
-| G2a | Stack, local network and persistence validated on a laptop (ADR-001) | Not started |
+| G2a | Stack, local network and persistence validated on a laptop (ADR-001) | **`APROBADO`** by the creator, 2026-12-17 |
 | G2b | Raspberry Pi 5 hardware validated (ADR-002) | Not started |
 | G3 | **Product code** (`apps/`, `packages/`, `tools/`) | Not started |
 
@@ -51,6 +51,9 @@ Stages and exit criteria: [roadmap/milestones.md](roadmap/milestones.en.md).
 | D-29 | 2026-11-06 | **Bilingual documentation:** **Spanish is the canonical version** (it is written and approved in Spanish; if they differ, Spanish prevails). Each document has its English translation in a sibling file `<name>.en.md`, updated in the same change. Everything is translated except the startup plan, which remains as a historical file in Spanish, and `Contexto/`. |
 | D-30 | 2026-11-06 | **The game is native Spanish.** The project produces **all texts in Spanish and English** (interface, cards, dares and names). **Voices and images with text** are produced only in Spanish; the English versions are contributed by the community. The documentation remains bilingual (D-29). |
 | D-31 | 2026-12-17 | **Technology (creator's preference):** the server, the rules engine, the protocol and the simulator are built in **Rust**; the three screens (board, console and phone) remain web in **TypeScript**, and the tablet an Android app that wraps that web. Reason: stability and execution speed; also, the creator practices Rust. Replaces the TypeScript-everywhere recommendation (DEC-04). Approved in ADR-001 with the evidence from the spikes. |
+| D-32 | 2026-12-17 | **Reference host: Raspberry Pi 5 with SSD.** It is the one used in S2 and at G2b, including the power-cut test. A Pi 4 with an SD card remains a possible “minimum hardware” for the community, to be tested later. The Pi 4 with a built-in screen is not used: the board goes on a large TV. |
+| D-33 | 2026-12-17 | **G2a approved:** ADR-001 is approved with the evidence from S1, S3 and S4. Rust for server, engine, protocol and simulator; web screens in TypeScript; tablet app with Capacitor; SQLite in WAL with `synchronous=FULL`. The no-Internet mode with Android is resolved at G2b (ADR-002). |
+| D-34 | 2026-12-17 | **Three network modes:** (1) **home network**: everything joins the Wi-Fi where the game is played; (2) **Pi hotspot**: the Pi, connected to the Internet by Ethernet, creates its own network and shares the Internet with the players; (3) **offline**: the Pi creates its network without Internet, only for playing, and answers the connectivity checks so Android does not switch to mobile data. No concurrent Wi-Fi mode and no USB adapters. **Proposal, to be specified in E3 and tested at G2b:** configure the Pi's network from the tablet (“Host settings”); the Pi boots in mode 3 if it knows no network; settings can only be changed outside a game and from a paired console. |
 
 ### Virtual dice: technical note (D-08 and D-13, `PROPUESTO` until G1)
 
@@ -99,7 +102,7 @@ Legend: ✅ exists · ⏳ planned for the stage shown.
 - ⏳ `gameplay/diplomacy.md`, `game-modes.md` and `truth-or-dare.md` (E3/E6)
 
 ### Architecture (E2/E3)
-- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.en.md): technology and clients (Rust for server and engine, web in TypeScript). `PROPUESTO`; S4 passed, S1 and S3 pending
+- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.en.md): technology and clients (Rust for server and engine, web in TypeScript). `APROBADO` (G2a, D-33)
 - ⏳ `decisions/ADR-002-pantalla-publica.md` (with the evidence from S2)
 - ⏳ `architecture/system-context.md`, `authority-and-privacy.md`, `protocol.md`, `persistence.md`, `offline-lan.md` and `deployment.md`
 

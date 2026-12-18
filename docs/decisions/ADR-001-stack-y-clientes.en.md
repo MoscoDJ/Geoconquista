@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Status | `PROPUESTO`. Candidate technology. S4 passed on a laptop (2026-12-17); S1 and S3 are still needed to approve it at G2a |
+| Status | **`APROBADO`**, with the evidence from S4, S1 and S3 |
 | Date | 2026-12-17 |
 | Origin | D-02 (QR without installing), D-03 (Android tablet), D-31 (Rust for server and engine); startup plan DEC-03 and DEC-04 |
-| Approval | Pending the creator, at G2a |
+| Approval | Creator, 2026-12-17 (G2a, D-33) |
 
 ## Context
 
@@ -71,6 +71,21 @@ Branch `spike/s4`, folder `spikes/s4-persistencia/`; the full report is in its `
 
 **Conclusion:** SQLite with `rusqlite`, WAL and `synchronous=FULL`, one command per transaction and the reply after the commit, meets what S4 had to show on a laptop.
 
+### S1 and S3. Local network and devices (2026-12-17, home network)
+
+Branch `spike/s1`, folder `spikes/s1-red/`; the full report is in its `README.md`. Devices: Pixel 11 Pro XL, iPhone 17 Pro Max and Xiaomi Pad 7 (Android 16, HyperOS 3).
+
+- **Rust server** of 3.1 MB with the three screens inside; the web weighs 11 KB (5 KB compressed), far below the 5 MB target.
+- **Phones by QR:** the Pixel and the iPhone open the player page, roll the dice by swiping, and the dice land on the tablet and on the board. Load in 16–61 ms and latency of 4–20 ms.
+- **Reconnection:** after locking the phone, after airplane mode and after restarting the server, all three devices come back on their own. A roll made while offline is sent on reconnecting and applied **only once**.
+- **Tablet:** the Capacitor app connects over unencrypted HTTP to the host's IP and **keeps the screen on** (checked with the system timeout at 15 s and with a control test).
+- **Generated types:** a change to a message in Rust made the client fail to compile until it was updated.
+- **No Internet (S3):** the web contains no external URL and loads with the network blocked except for the host. The iPhone and the tablet worked with the router's Internet cable unplugged. **The Pixel did not:** Android switches to mobile data when the Wi-Fi has no Internet and stops reaching the host.
+
+**Conclusion:** the technology meets S1. S3 is met as far as the game is concerned (nothing goes out to the Internet), but the no-Internet mode must handle Android's behavior. It is resolved with the three network modes of D-34: in “offline” mode, the Pi creates its network and answers Android's and iOS's connectivity checks (tested at G2b, ADR-002). With Internet on the Wi-Fi, the normal case at home, there is no problem.
+
+**Findings for E3:** each device's state must depend on its current connection (an old connection that expires does not disconnect it); the host's firewall must be covered in the installation; command IDs cannot use `crypto.randomUUID` over HTTP.
+
 ## Alternatives considered
 
 - **TypeScript everywhere** (startup plan recommendation DEC-04): one language, faster iteration and more potential contributors. It is viable; it is set aside because of the creator's priority on stability and speed (D-31).
@@ -89,6 +104,6 @@ Branch `spike/s4`, folder `spikes/s4-persistencia/`; the full report is in its `
 
 ## Pending
 
-- Evidence from S1 and S3 (this ADR). S4 on the Pi, with a power-cut test: G2b.
+- S4 on the Pi, with a power-cut test, and the Pi as an access point for the no-Internet mode: G2b (ADR-002).
 - UI framework (React or Svelte) and content data format: in E3.
 - Public screen on the Pi: ADR-002, with S2.

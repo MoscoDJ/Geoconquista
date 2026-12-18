@@ -15,6 +15,8 @@ dist/
 build/
 coverage/
 target/
+.gradle/
+local.properties
 *.log
 
 # Editor y sistema
@@ -28,3 +30,6 @@ Thumbs.db
 
 # Conflictos de Syncthing (el proyecto se sincroniza entre máquinas)
 *.sync-conflict-*
+
+# Los spikes viven solo en sus ramas spike/<id> (AGENTS.md §2); nunca en main
+spikes/

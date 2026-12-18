@@ -8,7 +8,7 @@ La documentación aprobada es el contrato entre diseño, implementación y prueb
 |---|---|---|
 | G0 | Arranque: gobernanza, visión, spikes y exploración de arte y audio | **`APROBADO`** por el creador, 2026-11-05 |
 | G1 | Reglas v0 aprobadas (E1) | **`APROBADO`** por el creador, 2026-11-06 |
-| G2a | Stack, red local y persistencia validados en laptop (ADR-001) | No iniciada |
+| G2a | Stack, red local y persistencia validados en laptop (ADR-001) | **`APROBADO`** por el creador, 2026-12-17 |
 | G2b | Hardware Raspberry Pi 5 validado (ADR-002) | No iniciada |
 | G3 | **Código de producto** (`apps/`, `packages/`, `tools/`) | No iniciada |
 
@@ -49,6 +49,9 @@ Etapas y criterios de salida: [roadmap/milestones.md](roadmap/milestones.md).
 | D-29 | 2026-11-06 | **Documentación bilingüe:** el **español es la versión canónica** (se escribe y se aprueba en español; si difieren, manda el español). Cada documento tiene su traducción al inglés en un archivo hermano `<nombre>.en.md`, actualizada en el mismo cambio. Se traduce todo salvo el plan de arranque, que queda como archivo histórico en español, y `Contexto/`. |
 | D-30 | 2026-11-06 | **El juego es nativo en español.** El proyecto produce **todos los textos en español y en inglés** (interfaz, cartas, retos y nombres). Las **voces y las imágenes con texto** se producen solo en español; las versiones en inglés las aporta la comunidad. La documentación sigue siendo bilingüe (D-29). |
 | D-31 | 2026-12-17 | **Tecnología (preferencia del creador):** el servidor, el motor de reglas, el protocolo y el simulador se hacen en **Rust**; las tres pantallas (tablero, consola y móvil) siguen siendo web en **TypeScript**, y la tablet, una app Android que empaqueta esa web. Motivo: estabilidad y velocidad de ejecución; además, el creador practica Rust. Sustituye a la recomendación de TypeScript en todo (DEC-04). Se aprueba en ADR-001 con la evidencia de los spikes. |
+| D-32 | 2026-12-17 | **Anfitrión de referencia: Raspberry Pi 5 con SSD.** Es la que se usa en S2 y en G2b, incluida la prueba de corte de corriente. Una Pi 4 con tarjeta SD queda como posible «equipo mínimo» para la comunidad, a probar más adelante. La Pi 4 con pantalla integrada no se usa: el tablero va en una TV grande. |
+| D-33 | 2026-12-17 | **G2a aprobada:** ADR-001 queda aprobado con la evidencia de S1, S3 y S4. Rust en servidor, motor, protocolo y simulador; pantallas web en TypeScript; app de tablet con Capacitor; SQLite en WAL con `synchronous=FULL`. El modo sin Internet con Android se resuelve en G2b (ADR-002). |
+| D-34 | 2026-12-17 | **Tres modos de red:** (1) **red de casa**: todo se conecta al Wi-Fi donde se juega; (2) **hotspot de la Pi**: la Pi, conectada a Internet por Ethernet, crea su propia red y comparte el Internet con los jugadores; (3) **sin conexión**: la Pi crea su red sin Internet, solo para jugar, y responde a las comprobaciones de conectividad para que Android no se pase a datos. Sin modo Wi-Fi concurrente ni adaptadores USB. **Propuesta, a especificar en E3 y probar en G2b:** configurar la red de la Pi desde la tablet («Ajustes del anfitrión»); la Pi arranca en modo 3 si no conoce ninguna red; los ajustes solo se cambian fuera de partida y desde una consola emparejada. |
 
 ### Dados virtuales: nota técnica (D-08 y D-13, `PROPUESTO` hasta G1)
 
@@ -97,7 +100,7 @@ Leyenda: ✅ existe · ⏳ previsto en la etapa indicada.
 - ⏳ `gameplay/diplomacy.md`, `game-modes.md` y `truth-or-dare.md` (E3/E6)
 
 ### Arquitectura (E2/E3)
-- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.md): tecnología y clientes (Rust en servidor y motor, web en TypeScript). `PROPUESTO`; S4 superado, faltan S1 y S3
+- ✅ [decisions/ADR-001-stack-y-clientes.md](decisions/ADR-001-stack-y-clientes.md): tecnología y clientes (Rust en servidor y motor, web en TypeScript). `APROBADO` (G2a, D-33)
 - ⏳ `decisions/ADR-002-pantalla-publica.md` (con la evidencia de S2)
 - ⏳ `architecture/system-context.md`, `authority-and-privacy.md`, `protocol.md`, `persistence.md`, `offline-lan.md` y `deployment.md`
 
